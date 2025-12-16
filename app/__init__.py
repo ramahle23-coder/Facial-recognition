@@ -40,5 +40,35 @@ def create_app():
     
     with app.app_context():
         db.create_all()
+        _seed_default_data()
     
     return app
+
+
+def _seed_default_data():
+    """Create default admin and sample courses if they don't exist."""
+    from app.models import User, Course
+    from werkzeug.security import generate_password_hash
+    
+    admin = User.query.filter_by(is_admin=True).first()
+    if not admin:
+        admin = User(
+            matric_number='ADMIN001',
+            full_name='System Administrator',
+            department='Administration',
+            password_hash=generate_password_hash('admin123'),
+            is_admin=True
+        )
+        db.session.add(admin)
+        db.session.commit()
+        print('Default admin created: ADMIN001 / admin123')
+    
+    if Course.query.count() == 0:
+        courses = [
+            Course(course_code='CSC301', course_name='Database Management', department='Computer Science'),
+            Course(course_code='CSC302', course_name='Software Engineering', department='Computer Science'),
+            Course(course_code='CSC303', course_name='Artificial Intelligence', department='Computer Science'),
+        ]
+        db.session.add_all(courses)
+        db.session.commit()
+        print('Sample courses created')
