@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Capture Face - NDU Attendance System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4 text-center">
+                <h3 class="card-title mb-4">
+                    <i class="bi bi-camera me-2"></i>
+                    {% if current_user.face_embedding %}Update{% else %}Register{% endif %} Face
+                </h3>
+                
+                <form method="POST" id="faceForm">
+                    <div class="video-container mb-3">
+                        <video id="video" width="320" height="240" autoplay class="border rounded"></video>
+                        <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+                    </div>
+                    
+                    <div id="capturedImage" class="mb-3" style="display:none;">
+                        <img id="preview" class="border rounded" width="320" height="240">
+                    </div>
+                    
+                    <input type="hidden" name="face_image" id="face_image">
+                    
+                    <div class="btn-group mb-3">
+                        <button type="button" class="btn btn-outline-primary" id="startCamera">
+                            <i class="bi bi-camera me-1"></i>Start Camera
+                        </button>
+                        <button type="button" class="btn btn-primary" id="captureBtn" disabled>
+                            <i class="bi bi-camera-fill me-1"></i>Capture
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" id="retakeBtn" style="display:none;">
+                            <i class="bi bi-arrow-repeat me-1"></i>Retake
+                        </button>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Tips for best results:</strong>
+                        <ul class="mb-0 text-start">
+                            <li>Ensure good lighting on your face</li>
+                            <li>Look directly at the camera</li>
+                            <li>Keep a neutral expression</li>
+                            <li>Remove glasses if possible</li>
+                        </ul>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-lg w-100" id="submitBtn">
+                        <i class="bi bi-check-circle me-2"></i>Save Face Data
+                    </button>
+                </form>
+                
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-link mt-3">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+{% endblock %}

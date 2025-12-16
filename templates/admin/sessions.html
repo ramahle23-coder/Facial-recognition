@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Sessions - NDU Attendance System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="bi bi-calendar-event me-2"></i>Manage Sessions</h2>
+        <p class="text-muted">Create and manage attendance sessions</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Create New Session</h5>
+            </div>
+            <div class="card-body">
+                {% if courses %}
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="course_id" class="form-label">Course *</label>
+                        <select class="form-select" id="course_id" name="course_id" required>
+                            <option value="">Select a course</option>
+                            {% for course in courses %}
+                            <option value="{{ course.id }}">{{ course.course_code }} - {{ course.course_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="session_name" class="form-label">Session Name *</label>
+                        <input type="text" class="form-control" id="session_name" name="session_name" 
+                               placeholder="e.g., Week 1 Lecture" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="session_date" class="form-label">Date *</label>
+                        <input type="date" class="form-control" id="session_date" name="session_date" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-plus-circle me-2"></i>Create Session
+                    </button>
+                </form>
+                {% else %}
+                <div class="alert alert-warning mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Please <a href="{{ url_for('main.manage_courses') }}">add a course</a> first before creating sessions.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list me-2"></i>All Sessions ({{ sessions|length }})</h5>
+            </div>
+            <div class="card-body">
+                {% if sessions %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Course</th>
+                                <th>Session</th>
+                                <th>Date</th>
+                                <th>Attendance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for session in sessions %}
+                            <tr>
+                                <td><strong>{{ session.course.course_code }}</strong></td>
+                                <td>{{ session.session_name }}</td>
+                                <td>{{ session.date.strftime('%b %d, %Y') }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ session.records.count() }} marked</span>
+                                </td>
+                                <td>
+                                    <span class="badge {{ 'bg-success' if session.is_active else 'bg-secondary' }}">
+                                        {{ 'Active' if session.is_active else 'Closed' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('main.toggle_session', session_id=session.id) }}" 
+                                       class="btn btn-sm {{ 'btn-outline-danger' if session.is_active else 'btn-outline-success' }}">
+                                        {{ 'Close' if session.is_active else 'Open' }}
+                                    </a>
+                                    <a href="{{ url_for('main.view_records', session_id=session.id) }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+                                    <a href="{{ url_for('main.export_attendance', session_id=session.id) }}" 
+                                       class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-download"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center mb-0">No sessions created yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Register - NDU Attendance System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">
+                    <i class="bi bi-person-plus me-2"></i>Student Registration
+                </h3>
+                
+                <form method="POST" action="{{ url_for('auth.register') }}" id="registerForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Personal Information</h5>
+                            
+                            <div class="mb-3">
+                                <label for="matric_number" class="form-label">Matric Number *</label>
+                                <input type="text" class="form-control" id="matric_number" name="matric_number" 
+                                       placeholder="e.g., NDU/2020/12345" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="full_name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="full_name" name="full_name" 
+                                       placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Department *</label>
+                                <input type="text" class="form-control" id="department" name="department" 
+                                       placeholder="e.g., Computer Science" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="course_code" class="form-label">Primary Course (Optional)</label>
+                                <select class="form-select" id="course_code" name="course_code">
+                                    <option value="">Select a course</option>
+                                    {% for course in courses %}
+                                    <option value="{{ course.course_code }}">{{ course.course_code }} - {{ course.course_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password *</label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="Minimum 6 characters" required minlength="6">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="confirm_password" class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                                       placeholder="Re-enter password" required>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Face Capture</h5>
+                            
+                            <div class="text-center">
+                                <div class="video-container mb-3">
+                                    <video id="video" width="320" height="240" autoplay class="border rounded"></video>
+                                    <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+                                </div>
+                                
+                                <div id="capturedImage" class="mb-3" style="display:none;">
+                                    <img id="preview" class="border rounded" width="320" height="240">
+                                </div>
+                                
+                                <input type="hidden" name="face_image" id="face_image">
+                                
+                                <div class="btn-group mb-3">
+                                    <button type="button" class="btn btn-outline-primary" id="startCamera">
+                                        <i class="bi bi-camera me-1"></i>Start Camera
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="captureBtn" disabled>
+                                        <i class="bi bi-camera-fill me-1"></i>Capture
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" id="retakeBtn" style="display:none;">
+                                        <i class="bi bi-arrow-repeat me-1"></i>Retake
+                                    </button>
+                                </div>
+                                
+                                <p class="text-muted small">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Position your face clearly in the frame and click capture.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
+                        <i class="bi bi-person-plus me-2"></i>Complete Registration
+                    </button>
+                </form>
+                
+                <p class="text-center mt-3 mb-0">
+                    Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+{% endblock %}

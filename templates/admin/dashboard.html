@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - NDU Attendance System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h2>
+        <p class="text-muted">Welcome, {{ current_user.full_name }}</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-1">Students</h6>
+                        <h2 class="card-title mb-0">{{ total_students }}</h2>
+                    </div>
+                    <i class="bi bi-people display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-1">Courses</h6>
+                        <h2 class="card-title mb-0">{{ total_courses }}</h2>
+                    </div>
+                    <i class="bi bi-book display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-1">Total Sessions</h6>
+                        <h2 class="card-title mb-0">{{ total_sessions }}</h2>
+                    </div>
+                    <i class="bi bi-calendar-event display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-1">Active Sessions</h6>
+                        <h2 class="card-title mb-0">{{ active_sessions }}</h2>
+                    </div>
+                    <i class="bi bi-lightning display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-lightning me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('main.manage_sessions') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Create New Session
+                    </a>
+                    <a href="{{ url_for('main.manage_courses') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-book me-2"></i>Manage Courses
+                    </a>
+                    <a href="{{ url_for('main.view_records') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-list-check me-2"></i>View All Records
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Sessions</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_sessions %}
+                <ul class="list-group list-group-flush">
+                    {% for session in recent_sessions %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ session.course.course_code }}</strong> - {{ session.session_name }}
+                            <br>
+                            <small class="text-muted">{{ session.date.strftime('%b %d, %Y') }}</small>
+                        </div>
+                        <span class="badge {{ 'bg-success' if session.is_active else 'bg-secondary' }}">
+                            {{ 'Active' if session.is_active else 'Closed' }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted text-center mb-0">No sessions created yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

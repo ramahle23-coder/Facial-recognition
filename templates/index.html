@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - NDU Attendance System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 text-center">
+        <div class="py-5">
+            <i class="bi bi-camera-fill display-1 text-primary mb-4"></i>
+            <h1 class="display-4 mb-3">NDU Attendance System</h1>
+            <p class="lead text-muted mb-4">
+                A modern facial recognition-based attendance system for Niger Delta University.
+                Mark your attendance quickly and securely using face verification technology.
+            </p>
+            
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-person-check display-4 text-success mb-3"></i>
+                            <h5>Easy Registration</h5>
+                            <p class="text-muted small">Register with your matric number and capture your face for quick attendance marking.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                            <h5>Secure Verification</h5>
+                            <p class="text-muted small">Advanced facial recognition ensures only you can mark your attendance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up display-4 text-info mb-3"></i>
+                            <h5>Track Progress</h5>
+                            <p class="text-muted small">View your complete attendance history and stay on top of your classes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">
+                    <i class="bi bi-person-plus me-2"></i>Register Now
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
