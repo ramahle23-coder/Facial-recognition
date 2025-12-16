@@ -1,0 +1,17 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.10"
+dependencies = [
+    "deepface>=0.0.96",
+    "flask>=3.1.2",
+    "flask-login>=0.6.3",
+    "flask-sqlalchemy>=3.1.1",
+    "gunicorn>=23.0.0",
+    "numpy>=2.2.6",
+    "opencv-python-headless>=4.11.0.86",
+    "pandas>=2.3.3",
+    "tf-keras>=2.20.1",
+    "werkzeug>=3.1.4",
+]
