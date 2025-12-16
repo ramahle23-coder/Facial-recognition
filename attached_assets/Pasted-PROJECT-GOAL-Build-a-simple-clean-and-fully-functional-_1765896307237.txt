@@ -1,0 +1,174 @@
+PROJECT GOAL
+
+
+Build a **simple, clean, and fully functional web-based Facial Recognition Attendance System** for a university environment (**Niger Delta University**) using **DeepFace**.
+
+This is an **undergraduate project**, so prioritize:
+
+* Clarity
+* Simplicity
+* Clean structure
+* Working code
+
+---
+
+## 🔧 TECH STACK (STRICT)
+
+### Backend
+
+* Python **3.10**
+* **Flask**
+* DeepFace (CPU only)
+* OpenCV
+* SQLite
+* SQLAlchemy
+* Gunicorn (for deployment)
+
+### Frontend
+
+* HTML
+* Bootstrap CSS
+* Minimal JavaScript
+* Jinja templates
+
+### Hosting
+
+* Must deploy successfully on **Render free tier**
+* Include:
+
+  * `requirements.txt`
+  * `render.yaml`
+
+---
+
+## 🧠 CORE FEATURES (ONLY THESE)
+
+### Users
+
+* **Student**
+* **Admin (Lecturer)**
+
+### Student
+
+* Register with:
+
+  * Matric number
+  * Full name
+  * Department
+  * Course code
+  * Facial image (webcam or upload)
+* Mark attendance using face recognition
+* View attendance history
+
+### Admin
+
+* Login
+* Create attendance sessions
+* View attendance records
+* Export attendance to CSV
+
+---
+
+## 👤 FACIAL RECOGNITION RULES
+
+* Use **DeepFace** for face verification
+* Store **face embeddings** (not raw images where possible)
+* Attendance is marked **only when face matches**
+* Prevent duplicate attendance per session
+* No GPU usage
+
+---
+
+## 🗄️ DATABASE
+
+Use **SQLite + SQLAlchemy** with these models:
+
+* User
+* Course
+* AttendanceSession
+* AttendanceRecord
+* FaceEmbedding
+
+---
+
+## 🌐 ROUTES / PAGES
+
+Create simple routes and templates for:
+
+* `/`
+* `/login`
+* `/register`
+* `/dashboard`
+* `/capture-face`
+* `/mark-attendance`
+* `/attendance-history`
+* `/admin/dashboard`
+
+---
+
+## 📁 PROJECT STRUCTURE (KEEP SIMPLE)
+
+```
+facial_attendance/
+│
+├── app/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── routes.py
+│   ├── face_utils.py
+│   └── auth.py
+│
+├── templates/
+├── static/
+├── instance/database.db
+│
+├── run.py
+├── requirements.txt
+├── render.yaml
+└── README.md
+```
+
+---
+
+## 🚀 DEPLOYMENT
+
+* Must run on Render free tier
+* Use:
+
+  ```
+  gunicorn run:app
+  ```
+* Use environment variables for secrets
+* Include **clear Render deployment steps** in README
+
+---
+
+## 📝 OUTPUT REQUIRED
+
+Generate:
+
+1. Complete working source code
+2. `requirements.txt`
+3. `render.yaml`
+4. `README.md` with:
+
+   * Project overview
+   * Setup instructions
+   * How facial recognition works
+   * How to deploy on Render
+
+---
+
+## ⚠️ IMPORTANT
+
+* Keep everything **simple and readable**
+* Add helpful comments
+* Avoid unnecessary complexity
+* Code must run on **Python 3.10**
+* This is for **academic use**
+
+---
+
+### ✅ END PROMPT
+
+
